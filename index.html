@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>个税汇算数智风控演示</title>
+<style>
+:root{--navy:#1a2e4b;--blue:#2563eb;--soft:#f4f6f8;--line:#dfe4eb;--muted:#687588;--red:#c0392b;--red-soft:#fff0ee;--green:#148277;--green-soft:#eaf8f5}
+*{box-sizing:border-box} body{margin:0;background:var(--soft);color:#243247;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.page{max-width:1180px;margin:0 auto;padding:28px 24px 34px}.eyebrow{font-size:12px;color:var(--blue);font-weight:800;letter-spacing:.08em;margin-bottom:8px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:20px}h1{margin:0;color:var(--navy);font-size:32px;letter-spacing:-.03em}.intro{margin:9px 0 0;color:var(--muted);line-height:1.7}.badge{flex:none;padding:9px 12px;border-radius:99px;border:1px solid #b9e9df;background:#e8f8f5;color:#197768;font-size:11px;font-weight:800}.workbench{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 35px rgba(32,55,87,.08);padding:22px}.bar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:15px}.title{color:var(--navy);font-size:18px;font-weight:800}.sub{color:var(--muted);font-size:12px;margin-top:5px}.actions{display:flex;gap:8px;flex-wrap:wrap}.button{border:0;border-radius:8px;padding:10px 14px;font-size:12px;font-weight:800;cursor:pointer}.primary{background:var(--blue);color:#fff;box-shadow:0 6px 13px rgba(37,99,235,.2)}.secondary{background:#fff;border:1px solid #cfd8e5;color:var(--navy)}.metrics{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}.metric{min-width:112px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fafbfc}.metric span{display:block;color:var(--muted);font-size:10px}.metric b{display:block;color:var(--navy);font-size:18px;margin-top:3px}.metric.risk{background:var(--red-soft);border-color:#f1c7c1}.metric.risk b{color:var(--red)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.card{border:1px solid var(--line);border-radius:12px;overflow:hidden}.card-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#f9fafc;border-bottom:1px solid var(--line)}.card-head strong{color:var(--navy);font-size:13px}.pill{font-size:10px;color:#566b84;background:#e9eff7;padding:4px 8px;border-radius:99px}table{width:100%;border-collapse:collapse}th,td{padding:10px 11px;border-bottom:1px solid #edf0f3;text-align:left;font-size:11px}th{color:#8190a2;font-size:10px;font-weight:700}tr:last-child td{border-bottom:0}.field{width:32%;color:var(--muted);font-weight:700}.source{width:16%;color:#8190a2;font-size:10px}.card:last-of-type .field{width:27%}.card:last-of-type .source{width:13%}.rule-cell{width:30%;white-space:nowrap}.rule-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid #cfd8e5;background:#fff;border-radius:7px;padding:6px 9px;color:var(--navy);font-size:11px;font-weight:800;cursor:pointer;line-height:1.35}.rule-btn:hover{border-color:var(--blue);color:var(--blue);background:#f6f9ff}.rule-btn .rule-tag{font-family:Consolas,"SFMono-Regular",monospace;font-size:11px;color:#1f3a63}.rule-btn .rule-flag{font-size:9px;font-weight:700;color:#7b8797;background:#eef3fa;border-radius:99px;padding:2px 6px}.rule-btn.open{border-color:var(--blue);background:#eef4ff}.rule-btn.open .rule-flag{background:#dbe8ff;color:var(--blue)}.rule-row[hidden]{display:none}.rule-row>td{background:#f7faff;border-bottom:1px solid #e2eaf6;padding:12px 14px}.rule-panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.rule-panel-head b{color:var(--navy);font-size:11px}.rule-panel-head span{color:#8a96a6;font-size:9px}.rule-line{display:flex;align-items:center;gap:7px;margin-top:9px;flex-wrap:wrap}.rule-eq{color:#5a6b82;font-size:11px;font-weight:800;white-space:nowrap}.rule-op{padding:6px;border:1px solid #cdd8e5;border-radius:7px;color:var(--navy);font-size:11px;font-weight:800;background:#fff}.rule-param{width:96px;padding:6px 8px;border:1px solid #cdd8e5;border-radius:7px;color:var(--navy);font-size:11px;font-weight:800;background:#fff}.rule-param:focus,.rule-op:focus{outline:2px solid #c8dbff;border-color:var(--blue)}.rule-tip{margin-top:8px;color:#8a96a6;font-size:9px;line-height:1.5}.rule-preview{margin-top:9px;padding:7px 9px;border:1px solid #e6ecf4;border-radius:7px;background:#fff;color:#7d8a9c;font-size:10px;line-height:1.6}.rule-preview b{color:var(--navy)}.rule-preview.ok{border-color:#bfe6dd;background:#f1fbf8;color:#456f68}.rule-preview.ok b{color:var(--green)}.cell-input{width:100%;border:1px solid #cdd8e5;border-radius:7px;padding:8px 9px;color:var(--navy);font-size:12px;font-weight:700;background:#fff}.cell-input:focus{outline:2px solid #c8dbff;border-color:var(--blue)}.mismatch{background:var(--red-soft)!important;border-color:#e39b92!important;color:var(--red)!important}.match{background:var(--green-soft)!important;border-color:#a7ddd2!important;color:var(--green)!important}.status{font-size:10px;font-weight:800;white-space:nowrap}.status.ok{color:var(--green)}.status.risk{color:var(--red)}.result{margin-top:14px;padding:12px 14px;border-radius:9px;background:#f7faff;border:1px dashed #bfd3f4;color:#52667f;font-size:12px;line-height:1.7}.result b{color:var(--blue)}.hint{margin-top:14px;padding:12px 14px;border-radius:10px;background:#eef5ff;border:1px solid #d5e5ff;color:#4e6480;font-size:11px;line-height:1.65}.hint b{color:var(--navy)}.foot{margin-top:13px;text-align:center;color:#9aa3af;font-size:10px}
+.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin:0 -22px 18px;padding:0 22px}.tab{border:0;background:transparent;color:#7b8797;font-size:12px;font-weight:800;padding:0 0 12px;position:relative;cursor:pointer}.tab.active{color:var(--blue)}.tab.active:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--blue)}.panel.hidden{display:none}.pattern{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(230px,.7fr);gap:16px}.chart-card,.control-card{border:1px solid var(--line);border-radius:12px;padding:14px}.chart-title{color:var(--navy);font-size:13px;font-weight:800}.chart-sub{color:var(--muted);font-size:11px;margin-top:4px}.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:9px}.lg-item{display:inline-flex;align-items:center;gap:6px;color:#6b7788;font-size:10px;font-weight:700}.sw{width:9px;height:9px;border-radius:2px;display:inline-block;background:#bcd4fb}.sw-focus{background:var(--navy)}.sw-risk{background:var(--red)}.chart-wrap{height:220px;margin-top:8px;position:relative}.chart-tip{position:absolute;z-index:3;transform:translate(-50%,-100%);background:#16283f;color:#cfe0f4;font-size:10px;line-height:1.55;padding:6px 9px;border-radius:7px;white-space:nowrap;pointer-events:none;box-shadow:0 8px 18px rgba(18,32,54,.28)}.chart-tip b{display:block;color:#fff;font-size:10px}.chart-info{margin-top:9px;padding:7px 9px;border:1px solid #e6ecf4;border-radius:7px;background:#fafbfd;color:#6b7788;font-size:10px;line-height:1.6}.chart-info b{color:var(--navy)}.bar.sel{stroke:#1a2e4b;stroke-width:1.4}.bar.sel.hot{stroke:#7d2418}.bar-hit{cursor:grab;pointer-events:all}.bar-hit.dragging{cursor:grabbing}.bar-label.pe-none,.bar text.pe-none{pointer-events:none}.chart-wrap svg{width:100%;height:100%;touch-action:none;user-select:none}.control-card{background:#fbfcfe}.control-kicker{color:var(--blue);font-size:11px;font-weight:800}.control-title{color:var(--navy);font-size:16px;font-weight:800;margin-top:6px}.field-label{display:block;color:var(--muted);font-size:10px;margin:22px 0 7px}.value-input{width:100%;border:1px solid #cdd8e5;border-radius:8px;padding:10px;color:var(--navy);font-size:18px;font-weight:800}.control-card input[type=range]{width:100%;accent-color:var(--blue);margin:12px 0 2px}.range-labels{display:flex;justify-content:space-between;color:#8a96a6;font-size:9px}.risk-box{margin-top:18px;padding:11px;border-radius:8px;background:#f6f8fb;color:var(--muted);font-size:11px;line-height:1.55}.risk-box b{display:block;color:var(--navy);margin-bottom:2px}.risk-box.risk{background:var(--red-soft);color:#89564e}.risk-box.risk b{color:var(--red)}.closing{margin-top:15px;padding:14px 16px;background:var(--navy);color:#dbe8f7;border-radius:10px;line-height:1.75;font-size:12px}.closing b{color:#fff}.bar{fill:#bcd4fb}.bar.test{fill:var(--navy)}.bar.hot{fill:var(--red)}.axis{stroke:#dfe4eb;stroke-width:1}.gridline{stroke:#edf0f4;stroke-width:1;stroke-dasharray:3 4}.bar-label{fill:#8190a2;font-size:10px;text-anchor:middle}
+@media(max-width:760px){.page{padding:18px 12px}.top,.bar{flex-direction:column}.badge{align-self:flex-start}.grid{grid-template-columns:1fr}.workbench{padding:15px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <div><div class="eyebrow" id="pageEyebrow">数智交叉模块 · 金税四期个税风控</div><h1 id="pageTitle">跨部门数据交叉验真</h1><p class="intro" id="pageIntro">把纳税人自行申报的数据，与多部门联网底账逐项对照；一致显示绿色，不一致自动标红。</p></div>
+    <div class="badge">课堂演示模式</div>
+  </div>
+  <section class="workbench">
+    <div class="tabs"><button id="tabMatch" class="tab active" onclick="switchTab('match')">01 · 跨部门数据交叉验真</button><button id="tabPattern" class="tab" onclick="switchTab('pattern')">02 · 统计规律异常识别</button></div>
+    <div id="panelMatch" class="panel">
+    <div class="bar"><div><div class="title">数据对比工作台</div><div class="sub">左右两侧数据均可直接修改；每个项目的比对口径不一样，请在右侧逐项设置运算规则。</div></div><div class="actions"><button class="button secondary" onclick="resetDemo()">恢复示例</button><button class="button primary" onclick="compareData()">开始自动比对</button></div></div>
+    <div class="metrics"><div class="metric"><span>比对字段</span><b>03</b></div><div class="metric"><span>一致字段</span><b id="matchCount">—</b></div><div class="metric risk"><span>发现疑点</span><b id="riskCount">待比对</b></div></div>
+    <div class="grid">
+      <div class="card"><div class="card-head"><strong>你申报的数据</strong><span class="pill">纳税人自行填报 · A</span></div><table><thead><tr><th>项目</th><th>申报值（A）</th><th>状态</th></tr></thead><tbody>
+        <tr data-row="salary"><td class="field">工资薪金收入</td><td><input class="cell-input left" data-key="salary" value="240000" inputmode="decimal" /></td><td class="status-cell"><span class="status">待比对</span></td></tr>
+        <tr data-row="rent"><td class="field">住房租金扣除</td><td><input class="cell-input left" data-key="rent" value="13200" inputmode="decimal" /></td><td class="status-cell"><span class="status">待比对</span></td></tr>
+        <tr data-row="elder"><td class="field">赡养老人扣除</td><td><input class="cell-input left" data-key="elder" value="36000" inputmode="decimal" /></td><td class="status-cell"><span class="status">待比对</span></td></tr>
+      </tbody></table></div>
+      <div class="card"><div class="card-head"><strong>系统比对的数据源</strong><span class="pill">多部门联网底账 · B · 逐项设规则</span></div><table><thead><tr><th>项目</th><th>底账值（B）</th><th>来源</th><th>比对规则</th></tr></thead><tbody>
+        <tr data-row="salary"><td class="field">单位扣缴申报</td><td><input class="cell-input right" data-key="salary" value="240000" inputmode="decimal" /></td><td class="source">单位</td><td class="rule-cell"><button type="button" class="rule-btn" data-rule-btn="salary" onclick="toggleRule('salary')"><span class="rule-tag">A × 100%</span><span class="rule-flag">设置</span></button></td></tr>
+        <tr class="rule-row" data-rule-row="salary" hidden><td colspan="4"><div class="rule-panel"><div class="rule-panel-head"><b>工资薪金收入 · 比对口径</b><span>底账值 B 与申报值 A 的运算关系</span></div><div class="rule-line"><span class="rule-eq">B = A</span><select class="rule-op" data-rule-op="salary" aria-label="工资薪金运算符" onchange="syncRule('salary')"><option value="×" selected>乘以 ×</option><option value="+">加上 +</option><option value="-">减去 −</option><option value="÷">除以 ÷</option></select><input class="rule-param" data-rule-param="salary" value="100%" aria-label="工资薪金参数" oninput="syncRule('salary')" /><span class="rule-eq" style="color:#8a96a6;font-weight:600">可填 100% / 50% / 10000</span></div><div id="rulePreview-salary" class="rule-preview"></div></div></td></tr>
+        <tr data-row="rent"><td class="field">住建备案 / 租金报税</td><td><input class="cell-input right" data-key="rent" value="13200" inputmode="decimal" /></td><td class="source">住建</td><td class="rule-cell"><button type="button" class="rule-btn" data-rule-btn="rent" onclick="toggleRule('rent')"><span class="rule-tag">A × 100%</span><span class="rule-flag">设置</span></button></td></tr>
+        <tr class="rule-row" data-rule-row="rent" hidden><td colspan="4"><div class="rule-panel"><div class="rule-panel-head"><b>住房租金扣除 · 比对口径</b><span>底账值 B 与申报值 A 的运算关系</span></div><div class="rule-line"><span class="rule-eq">B = A</span><select class="rule-op" data-rule-op="rent" aria-label="住房租金运算符" onchange="syncRule('rent')"><option value="×" selected>乘以 ×</option><option value="+">加上 +</option><option value="-">减去 −</option><option value="÷">除以 ÷</option></select><input class="rule-param" data-rule-param="rent" value="100%" aria-label="住房租金参数" oninput="syncRule('rent')" /><span class="rule-eq" style="color:#8a96a6;font-weight:600">可填比例或固定金额</span></div><div id="rulePreview-rent" class="rule-preview"></div></div></td></tr>
+        <tr data-row="elder"><td class="field">公安户籍 / 民政养老</td><td><input class="cell-input right" data-key="elder" value="36000" inputmode="decimal" /></td><td class="source">公安</td><td class="rule-cell"><button type="button" class="rule-btn" data-rule-btn="elder" onclick="toggleRule('elder')"><span class="rule-tag">A × 100%</span><span class="rule-flag">设置</span></button></td></tr>
+        <tr class="rule-row" data-rule-row="elder" hidden><td colspan="4"><div class="rule-panel"><div class="rule-panel-head"><b>赡养老人扣除 · 比对口径</b><span>底账值 B 与申报值 A 的运算关系</span></div><div class="rule-line"><span class="rule-eq">B = A</span><select class="rule-op" data-rule-op="elder" aria-label="赡养老人运算符" onchange="syncRule('elder')"><option value="×" selected>乘以 ×</option><option value="+">加上 +</option><option value="-">减去 −</option><option value="÷">除以 ÷</option></select><input class="rule-param" data-rule-param="elder" value="100%" aria-label="赡养老人参数" oninput="syncRule('elder')" /><span class="rule-eq" style="color:#8a96a6;font-weight:600">可填比例或固定金额</span></div><div id="rulePreview-elder" class="rule-preview"></div></div></td></tr>
+      </tbody></table></div>
+    </div>
+    <div id="result" class="result"><b>操作提示：</b>每个项目可比对口径不同，点击右侧每一行的“设置”单独调整该项目的运算规则，再点“开始自动比对”。</div>
+    <div class="hint"><b>数智老师提示：</b>实际风控中，系统会将比对异常先筛出，再交给人工复核。这个页面使用的是课堂示意数据，不代表真实系统口径。</div>
+    </div>
+    <div id="panelPattern" class="panel hidden">
+      <div class="bar"><div><div class="title">分布对比：正常区间与异常申报</div><div class="sub">点任意一根柱子选中，按住上下拖动改高度；其余柱子按比例反向调整，合计保持不变。</div></div><button class="button secondary" onclick="resetPattern()">恢复示例</button></div>
+      <div class="pattern">
+        <div class="chart-card"><div class="chart-title">正常人群扣除额分布 · 正常区间</div><div class="chart-sub">中间多、两边少，绝大多数申报落在正常区间</div><div class="legend"><span class="lg-item"><i class="sw sw-normal"></i>正常区间（偏离 ±20% 内）</span><span class="lg-item"><i class="sw sw-risk"></i>偏离 ≥ 20%（异常申报）</span></div><div class="chart-wrap" id="chartWrap"><svg id="chart" viewBox="0 0 620 230" preserveAspectRatio="none" aria-label="正常人群扣除额分布图"></svg><div class="chart-tip" id="chartTip" hidden></div></div><div class="chart-info" id="chartInfo">点一根柱子选中，按住上下拖动即可调整；偏离正常基准 20% 以上会标为异常申报。</div></div>
+        <div class="control-card"><div class="control-kicker" id="panelKicker">已选区间</div><div class="control-title">专项附加扣除额</div><label class="field-label" for="amount">输入金额（元）</label><input id="amount" class="value-input" type="text" inputmode="numeric" value="24000" oninput="onAmountInput(this)" onchange="onAmountCommit(this)" onblur="onAmountCommit(this)"><input id="range" type="range" min="12000" max="60000" step="100" value="24000" oninput="onRangeInput(this)"><div class="range-labels"><span>12,000</span><span>60,000</span></div><div id="riskBox" class="risk-box"><b>当前判断：正常区间</b>数值接近人群分布中心，暂未触发统计规律预警。</div></div>
+      </div>
+      <div class="closing"><b>判断：</b>技术只负责识别异常，守护的是税收公平；数据越透明，诚信越值钱。</div>
+    </div>
+  </section>
+  <div class="foot">示意素材，仅用于课堂讲解，柱高按占比缩放，不代表真实系统流程、统计数值或风控阈值。</div>
+</div>
+<script>
+const rows=['salary','rent','elder'];
+const ruleDefaults={salary:['×','100%'],rent:['×','100%'],elder:['×','100%']};
+let hasCompared=false;
+function normalize(v){return String(v).trim().replace(/[￥¥,，\s]/g,'').toLowerCase()}
+function parseRule(raw){
+ const value=String(raw||'').trim().replace(/％/g,'%');
+ if(value.endsWith('%')){const n=parseFloat(value.slice(0,-1));return Number.isFinite(n)?n/100:NaN}
+ const n=parseFloat(value);return Number.isFinite(n)?n:NaN
+}
+function money(n){return Number.isFinite(n)?n.toLocaleString('zh-CN',{maximumFractionDigits:2}):'—'}
+function opSymbol(op){return op==='-'?'−':op}
+function ruleLabel(op,param){return 'A '+opSymbol(op)+' '+(param||'未填')}
+function calculateExpected(a,op,param){
+ if(!Number.isFinite(a)||!Number.isFinite(param)) return NaN;
+ if(op==='×') return a*param;
+ if(op==='+') return a+param;
+ if(op==='-') return a-param;
+ if(op==='÷') return param===0?NaN:a/param;
+ return NaN;
+}
+function getRule(key){
+ const op=document.querySelector('[data-rule-op="'+key+'"]').value;
+ const paramRaw=document.querySelector('[data-rule-param="'+key+'"]').value.trim();
+ return {op:op,paramRaw:paramRaw,param:parseRule(paramRaw)};
+}
+function getNumbers(key){
+ const a=parseFloat(normalize(document.querySelector('.cell-input.left[data-key="'+key+'"]').value));
+ const b=parseFloat(normalize(document.querySelector('.cell-input.right[data-key="'+key+'"]').value));
+ return {a:a,b:b};
+}
+function isRowOk(key){
+ const r=getRule(key),n=getNumbers(key),expected=calculateExpected(n.a,r.op,r.param);
+ return Number.isFinite(n.a)&&Number.isFinite(n.b)&&Number.isFinite(expected)&&Math.abs(expected-n.b)<0.01;
+}
+function updateRuleViews(){
+ rows.forEach(key=>{
+   const r=getRule(key);
+   const tag=document.querySelector('[data-rule-btn="'+key+'"] .rule-tag');
+   if(tag) tag.textContent=ruleLabel(r.op,r.paramRaw);
+   const box=document.getElementById('rulePreview-'+key);
+   if(!box) return;
+   const n=getNumbers(key),expected=calculateExpected(n.a,r.op,r.param);
+   if(!Number.isFinite(r.param)||!Number.isFinite(n.a)||!Number.isFinite(n.b)){
+     box.className='rule-preview';
+     box.innerHTML='参数或数值未填全，请按“50%”或“10000”这类格式填写后再比对。';
+     return;
+   }
+   const ok=isRowOk(key);
+   box.className='rule-preview'+(ok?' ok':'');
+   box.innerHTML='申报值 A（<b>'+money(n.a)+'</b>）'+opSymbol(r.op)+' '+(r.paramRaw||'未填')+' 应等于 <b>'+money(expected)+'</b>，与底账值 B（<b>'+money(n.b)+'</b>）'+(ok?'一致':'不一致');
+ });
+}
+function syncRule(key){
+ updateRuleViews();
+ if(hasCompared) compareData();
+}
+function toggleRule(key){
+ const row=document.querySelector('[data-rule-row="'+key+'"]');
+ const btn=document.querySelector('[data-rule-btn="'+key+'"]');
+ const open=row.hidden;
+ row.hidden=!open;
+ btn.classList.toggle('open',open);
+ if(open) updateRuleViews();
+}
+function compareData(){
+ let same=0,risk=0; const failed=[];
+ rows.forEach(key=>{
+   const leftRow=document.querySelector('.card:first-of-type tr[data-row="'+key+'"]');
+   const rightRow=document.querySelector('.card:last-of-type tr[data-row="'+key+'"]');
+   const left=document.querySelector('.cell-input.left[data-key="'+key+'"]');
+   const right=document.querySelector('.cell-input.right[data-key="'+key+'"]');
+   const ok=isRowOk(key);
+   left.classList.toggle('match',ok); right.classList.toggle('match',ok); left.classList.toggle('mismatch',!ok); right.classList.toggle('mismatch',!ok);
+   const status=leftRow.querySelector('.status'); status.textContent=ok?'一致':'不一致'; status.className='status '+(ok?'ok':'risk');
+   if(ok)same++; else {risk++; failed.push(leftRow.querySelector('.field').textContent)}
+ });
+ hasCompared=true;
+ updateRuleViews();
+ document.getElementById('matchCount').textContent=String(same).padStart(2,'0'); document.getElementById('riskCount').textContent=String(risk).padStart(2,'0');
+ document.getElementById('result').innerHTML=risk?'<b>比对完成：</b>逐项按各自设置的口径（B = A 与参数的加减乘除）计算后，发现 '+risk+' 处疑点（'+failed.join('、')+'）。红色字段表示两侧数据不一致，请进入人工复核。':'<b>比对完成：</b>逐项按各自设置的口径计算后所有字段一致，当前示例未发现数据疑点。';
+}
+function resetDemo(){
+ const valsLeft={salary:'240000',rent:'13200',elder:'36000'}, valsRight={salary:'240000',rent:'13200',elder:'36000'};
+ rows.forEach(key=>{document.querySelector('.cell-input.left[data-key="'+key+'"]').value=valsLeft[key];document.querySelector('.cell-input.right[data-key="'+key+'"]').value=valsRight[key];const d=ruleDefaults[key];document.querySelector('[data-rule-op="'+key+'"]').value=d[0];document.querySelector('[data-rule-param="'+key+'"]').value=d[1];const rr=document.querySelector('[data-rule-row="'+key+'"]');rr.hidden=true;document.querySelector('[data-rule-btn="'+key+'"]').classList.remove('open')});
+ document.querySelectorAll('.cell-input').forEach(el=>el.classList.remove('match','mismatch')); document.querySelectorAll('.status').forEach(el=>{el.textContent='待比对';el.className='status'}); document.getElementById('matchCount').textContent='—'; document.getElementById('riskCount').textContent='待比对'; hasCompared=false; updateRuleViews(); document.getElementById('result').innerHTML='<b>操作提示：</b>修改任意一侧的数据，或点右侧每一行的“设置”单独调整该项目的比对口径，然后点击“开始自动比对”。';
+}
+const PAGE_HEADER={match:{title:'跨部门数据交叉验真',intro:'把纳税人自行申报的数据，与多部门联网底账逐项对照；一致显示绿色，不一致自动标红。'},pattern:{title:'统计规律异常识别',intro:'系统用正常人群的扣除分布作参照，严重偏离规律的申报会被自动标记为高风险。'}};
+function switchTab(tab){const match=tab==='match';document.getElementById('panelMatch').classList.toggle('hidden',!match);document.getElementById('panelPattern').classList.toggle('hidden',match);document.getElementById('tabMatch').classList.toggle('active',match);document.getElementById('tabPattern').classList.toggle('active',!match);const head=PAGE_HEADER[tab]||PAGE_HEADER.match;document.getElementById('pageTitle').textContent=head.title;document.getElementById('pageIntro').textContent=head.intro}
+document.querySelectorAll('.cell-input').forEach(el=>el.addEventListener('input',()=>{updateRuleViews();if(hasCompared)compareData()}));
+updateRuleViews();
+/* ---------- 统计分布：13 根柱子共享同一总量，任选一根拖动，其余按比例反向变化 ---------- */
+const BASE_VALS=[13,20,31,44,57,72,84,91,83,69,50,34,21];   /* 各区间正常基准 */
+const COUNT=BASE_VALS.length;
+const TOTAL=BASE_VALS.reduce((s,v)=>s+v,0);                  /* 总量恒定 */
+const VMAX=120;                                              /* 柱子数值上限，留出上涨空间 */
+const CHART={vw:620,vh:230,base:192,hmax:170,left:40,right:586,barW:29,pitch:42};
+const YUAN_MIN=12000,YUAN_MAX=60000;
+const RISK_THRESHOLD=0.2;
+
+let values=BASE_VALS.slice();
+let selected=7;
+let dragState=null;
+
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+function yuanOf(v){return Math.round(YUAN_MIN+v/VMAX*(YUAN_MAX-YUAN_MIN))}
+function valueOfYuan(y){return (y-YUAN_MIN)/(YUAN_MAX-YUAN_MIN)*VMAX}
+function deviation(i){return (values[i]-BASE_VALS[i])/BASE_VALS[i]}
+function isRiskBar(i){return Math.abs(deviation(i))>=RISK_THRESHOLD-1e-9}
+function fmtPct(d){return (d>=0?'+':'')+(d*100).toFixed(1)+'%'}
+function intervalLabel(i){const step=(YUAN_MAX-YUAN_MIN)/COUNT,lo=YUAN_MIN+i*step;return (lo/10000).toFixed(1)+'万–'+((lo+step)/10000).toFixed(1)+'万'}
+function barCenter(i){return CHART.left+i*CHART.pitch+CHART.barW/2}
+
+/* 把第 k 根调到 v：其余按基准等比缩放，保证合计不变 */
+function setBarValue(k,v,opt){
+ v=clamp(v,0,VMAX);
+ const restTotal=TOTAL-BASE_VALS[k];
+ const factor=restTotal>0?(TOTAL-v)/restTotal:1;
+ values=BASE_VALS.map((b,i)=>i===k?v:b*factor);
+ selected=k;
+ render();
+ syncPanel(opt||{});
+}
+
+function showTip(titleHtml,subHtml,cx,topY){
+ const tip=document.getElementById('chartTip');
+ tip.innerHTML='<b>'+titleHtml+'</b>'+subHtml;
+ tip.style.left=(cx/CHART.vw*100)+'%';
+ tip.style.bottom=((CHART.vh-topY)/CHART.vh*100)+'%';
+ tip.hidden=false;
+}
+function hideTip(){document.getElementById('chartTip').hidden=true}
+
+function render(){
+ const svg=document.getElementById('chart');svg.innerHTML='';
+ const ns='http://www.w3.org/2000/svg';
+ const vw=CHART.vw,vh=CHART.vh,base=CHART.base,hmax=CHART.hmax,left=CHART.left,right=CHART.right,w=CHART.barW,pitch=CHART.pitch;
+ const make=(tag,attrs)=>{const el=document.createElementNS(ns,tag);Object.keys(attrs).forEach(k=>el.setAttribute(k,attrs[k]));svg.appendChild(el);return el};
+ [0,48,96].forEach(v=>{const y=base-v/VMAX*hmax;make('line',{x1:left,x2:right,y1:y,y2:y,class:'gridline'})});
+ make('line',{x1:left,x2:right,y1:base,y2:base,class:'axis'});
+
+ for(let i=0;i<COUNT;i++){
+   const cx=barCenter(i),hh=values[i]/VMAX*hmax;
+   const cls='bar'+(isRiskBar(i)?' hot':'')+(selected===i?' sel':'');
+   make('rect',{x:cx-w/2,y:base-hh,width:w,height:Math.max(hh,1.5),rx:4,class:cls});
+   /* 整列透明命中区：点选 + 上下拖动 */
+   const hit=make('rect',{x:cx-pitch/2,y:18,width:pitch,height:base-18,fill:'transparent',class:'bar-hit'+(dragState&&dragState.i===i?' dragging':'')});
+   hit.addEventListener('pointerdown',e=>startDrag(e,i));
+   hit.addEventListener('mouseenter',()=>showTip(intervalLabel(i),'当前 '+values[i].toFixed(1)+'　基准 '+BASE_VALS[i]+'　偏离 '+fmtPct(deviation(i)),cx,base-hh));
+   hit.addEventListener('mouseleave',hideTip);
+ }
+
+ /* 偏离超阈值的柱子直接标成异常申报（风险预警点） */
+ for(let i=0;i<COUNT;i++){
+   if(!isRiskBar(i))continue;
+   const top=base-values[i]/VMAX*hmax;
+   const t=make('text',{x:barCenter(i),y:Math.max(12,top-22),class:'bar-label',fill:'#c0392b'});
+   t.textContent='异常申报';t.style.pointerEvents='none';
+ }
+
+ /* 选中柱上方标注偏离幅度（贴合基准时不显示） */
+ const devSel=deviation(selected);
+ if(Math.abs(devSel)>0.0005){
+   const sTop=base-values[selected]/VMAX*hmax;
+   const chip=make('text',{x:barCenter(selected),y:Math.max(12,sTop-9),class:'bar-label',fill:isRiskBar(selected)?'#c0392b':'#1a2e4b'});
+   chip.textContent=fmtPct(devSel);chip.style.pointerEvents='none';
+ }
+
+ ['1.2万','2.4万','3.6万','4.8万','6万'].forEach((txt,i)=>{make('text',{x:barCenter(i*3),y:214,class:'bar-label'}).textContent=txt});
+}
+
+function syncPanel(opt){
+ opt=opt||{};
+ const v=values[selected],yuan=yuanOf(v),dev=deviation(selected),risk=isRiskBar(selected);
+ if(!opt.skipInput){const el=document.getElementById('amount');if(el.value!==String(yuan))el.value=yuan}
+ document.getElementById('range').value=clamp(yuan,YUAN_MIN,YUAN_MAX);
+ document.getElementById('panelKicker').textContent='已选区间 · '+intervalLabel(selected);
+
+ const reds=[];for(let i=0;i<COUNT;i++)if(isRiskBar(i))reds.push(i);
+ const others=reds.filter(i=>i!==selected).length;
+ const box=document.getElementById('riskBox');
+ box.classList.toggle('risk',risk);
+ box.innerHTML=risk
+   ? '<b>当前判断：触发风险预警</b>「'+intervalLabel(selected)+'」偏离正常基准 '+fmtPct(dev)+'，已超过 ±20% 阈值，标记为异常申报数据（风险预警点）'+(others?'；另有 '+others+' 个区间同样异常。':'。')
+   : '<b>当前判断：正常区间</b>「'+intervalLabel(selected)+'」偏离正常基准 '+fmtPct(dev)+'，仍在 ±20% 以内。';
+
+ document.getElementById('chartInfo').innerHTML='<b>'+intervalLabel(selected)+'</b>：当前 '+v.toFixed(1)+'（正常基准 '+BASE_VALS[selected].toFixed(1)+'），偏离 '+fmtPct(dev)+(risk?'，已标记为异常申报数据。':'；其余柱子按比例反向调整，合计恒定为 '+TOTAL+'。');
+}
+
+function startDrag(e,i){
+ if(e.button!==undefined&&e.button!==0)return;
+ e.preventDefault();
+ if(selected!==i){selected=i;render();syncPanel({})}
+ const box=document.getElementById('chart').getBoundingClientRect();
+ dragState={i:i,startY:e.clientY,startV:values[i],h:box.height||1};
+ window.addEventListener('pointermove',onDragMove);
+ window.addEventListener('pointerup',onDragEnd);
+ document.body.style.userSelect='none';
+ hideTip();
+ render();
+}
+function onDragMove(e){
+ if(!dragState)return;
+ e.preventDefault();
+ const dy=dragState.startY-e.clientY;
+ const perPx=(CHART.vh/dragState.h)/(CHART.hmax/VMAX);
+ setBarValue(dragState.i,dragState.startV+dy*perPx,{});
+}
+function onDragEnd(){
+ if(!dragState)return;
+ window.removeEventListener('pointermove',onDragMove);
+ window.removeEventListener('pointerup',onDragEnd);
+ dragState=null;
+ document.body.style.userSelect='';
+ render();
+}
+
+/* 右侧数字框：边打边算，但打字过程中不回写输入框 */
+function onAmountInput(el){
+ const raw=el.value.replace(/[^\d.]/g,'');
+ if(raw===''||raw==='.')return;
+ const y=parseFloat(raw);
+ if(!Number.isFinite(y))return;
+ setBarValue(selected,valueOfYuan(clamp(y,YUAN_MIN,YUAN_MAX)),{skipInput:true});
+}
+function onAmountCommit(el){
+ const y=parseFloat(el.value.replace(/[^\d]/g,''));
+ const target=Number.isFinite(y)?clamp(y,YUAN_MIN,YUAN_MAX):yuanOf(values[selected]);
+ el.value=target;
+ setBarValue(selected,valueOfYuan(target),{skipInput:true});
+}
+function onRangeInput(el){
+ setBarValue(selected,valueOfYuan(clamp(Number(el.value)||YUAN_MIN,YUAN_MIN,YUAN_MAX)),{});
+}
+function resetPattern(){
+ values=BASE_VALS.slice();selected=7;dragState=null;hideTip();
+ render();syncPanel({});
+}
+
+render();syncPanel({});
+</script>
+</body>
+</html>
